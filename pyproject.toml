@@ -1,0 +1,14 @@
+[project]
+name = "baseline-gate"
+version = "0.1.0"
+description = "Pre-declared pass/fail reproduction of a flown mission from public SPICE kernels"
+requires-python = ">=3.9"
+dependencies = ["numpy", "spiceypy"]
+license = {text = "MIT"}
+[project.scripts]
+baseline-gate = "baseline_gate.cli:main"
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+[tool.setuptools.packages.find]
+where = ["src"]

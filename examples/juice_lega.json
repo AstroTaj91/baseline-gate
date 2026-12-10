@@ -1,0 +1,10 @@
+{"mission": "JUICE lunar-Earth gravity assist, 19-20 Aug 2024",
+ "kernels": ["naif0012.tls", "de432s.bsp", "juice_orbm_000059_240817_240827_v01.bsp"],
+ "spacecraft": "-28", "window_utc": ["2024-08-17T03:00:00", "2024-08-27T18:00:00"],
+ "declared": "tolerances written 10 Dec 2026 before the run; source Dietz, Boutonnet, Budnik, EGUsphere-2026-1015",
+ "checks": [
+  {"name": "Moon closest-approach altitude", "metric": "ca_altitude", "body": "301", "expected": 752, "tol": 100, "source": "ESA paper: 752 km"},
+  {"name": "Earth closest-approach altitude", "metric": "ca_altitude", "body": "399", "expected": 6839, "tol": 300, "source": "ESA paper: 6839 km"},
+  {"name": "Moon to Earth gap", "metric": "ca_gap_hours", "bodies": ["301", "399"], "expected": 24, "tol": 2, "source": "ESA: just over 24 h"},
+  {"name": "Earth v-inf gain across Moon flyby", "metric": "vinf_change", "body": "399", "epochs": ["2024-08-19T09:15:00", "2024-08-20T07:15:00"], "expected": 300, "tol": 30, "source": "ESA paper: 300 m/s"},
+  {"name": "Deterministic saving about 150 m/s", "expected": null, "note": "needs a delta-V model, not in the kernel"}]}

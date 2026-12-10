@@ -1,0 +1,15 @@
+---
+title: "baseline-gate: pre-declared pass/fail reproduction of flown trajectories from public kernels"
+author: Taj Sarin (Tempus Innovation Corp.)
+status: DRAFT, not submitted
+---
+## Summary
+A small tool that turns "we reproduced a flown mission" into a checkable receipt: tolerances are fixed in a spec before the run, results are measured from public SPICE kernels, untestable items are listed as UNTESTED, and kernel md5s are recorded.
+## Statement of need
+Reproduction claims in trajectory work are often informal. A fixed spec plus exit code makes a baseline gate repeatable in CI. Prior-art search for similar tools has not been done.
+## Validation
+Juice lunar-Earth flyby (ESA reconstructed orbit file, DE432s): four checks pass; one is UNTESTED. A test confirms the gate fails when a tolerance is tightened below the measured offset.
+## Limits
+Three metrics; Earth/Moon radii fixed; two-body v-infinity; not a substitute for GMAT or independent tools.
+## AI disclosure
+Built with Claude (Anthropic) under the author's direction.
