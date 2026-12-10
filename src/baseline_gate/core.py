@@ -1,13 +1,16 @@
 """Pre-declared pass/fail reproduction of a flown mission from public SPICE kernels.
 A spec (JSON) lists kernels, the spacecraft id, a search window and checks with expected value and tolerance
-written BEFORE the run. Exit status is non-zero if any check fails or is untestable."""
+written BEFORE the run. The gate passes only if at least one check ran and none failed. UNTESTED items are listed and never counted as passes; a spec with no testable check fails."""
 import json, hashlib, numpy as np, spiceypy as sp
 
 RADII = {"399": 6378.137, "301": 1737.4}
 MU = {"399": 398600.4418}
 
 def _md5(p):
-    h = hashlib.md5(); h.update(open(p, "rb").read()); return h.hexdigest()
+    h = hashlib.md5()
+    with open(p, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""): h.update(b)
+    return h.hexdigest()
 
 def _track(sc, body, t0, t1, step=60.0):
     ts = np.arange(t0, t1, step)
@@ -35,7 +38,6 @@ def evaluate(measured, expected, tol):
 
 def run_spec(spec, base="."):
     import os
-    sp.kclear()
     kern = [os.path.join(base, k) for k in spec["kernels"]]
     for k in kern: sp.furnsh(k)
     t0, t1 = (sp.str2et(x) for x in spec["window_utc"])
@@ -46,6 +48,8 @@ def run_spec(spec, base="."):
         val, unit, _ = _measure(c, spec["spacecraft"], t0, t1)
         rows.append(dict(name=c["name"], measured=round(float(val), 2), expected=c["expected"], tol=c["tol"], unit=unit,
                          status="PASS" if evaluate(val, c["expected"], c["tol"]) else "FAIL", source=c.get("source", "")))
+    ran = [r for r in rows if r["status"] != "UNTESTED"]
+    for k in kern: sp.unload(k)
     return dict(mission=spec["mission"], kernels={os.path.basename(k): _md5(k) for k in kern}, checks=rows,
-                passed=all(r["status"] == "PASS" for r in rows if r["status"] != "UNTESTED"),
+                passed=bool(ran) and all(r["status"] == "PASS" for r in ran),
                 untested=[r["name"] for r in rows if r["status"] == "UNTESTED"])

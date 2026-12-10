@@ -14,3 +14,11 @@ def test_gate_fails_when_tolerance_is_tightened():
     spec = json.load(open(os.path.join(os.path.dirname(__file__), "..", "examples", "juice_lega.json")))
     spec["checks"][0]["tol"] = 0.5   # measured 754.7 vs 752
     assert not run_spec(spec, K)["passed"]
+
+def test_all_untested_does_not_pass():
+    spec = {"mission": "x", "kernels": [], "spacecraft": "-1", "window_utc": ["2024-01-01T00:00:00", "2024-01-02T00:00:00"],
+            "checks": [{"name": "n", "expected": None}]}
+    import spiceypy as sp
+    sp.furnsh(os.path.join(K, "naif0012.tls")) if os.path.exists(K + "/naif0012.tls") else None
+    r = run_spec(spec, K)
+    assert r["passed"] is False and r["untested"] == ["n"]

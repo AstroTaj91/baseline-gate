@@ -8,7 +8,7 @@ A small tool that turns "we reproduced a flown mission" into a checkable receipt
 ## Statement of need
 Reproduction claims in trajectory work are often informal. A fixed spec plus exit code makes a baseline gate repeatable in CI. Prior-art search for similar tools has not been done.
 ## Validation
-Juice lunar-Earth flyby (ESA reconstructed orbit file, DE432s): four checks pass; one is UNTESTED. A test confirms the gate fails when a tolerance is tightened below the measured offset.
+Juice lunar-Earth flyby (ESA reconstructed orbit file, DE432s): four checks pass; one is UNTESTED. This is a consistency check of ESA's kernel against ESA's numbers, not an independent reproduction. A test confirms the gate fails when a tolerance is tightened below the measured offset.
 ## Limits
 Three metrics; Earth/Moon radii fixed; two-body v-infinity; not a substitute for GMAT or independent tools.
 ## AI disclosure
